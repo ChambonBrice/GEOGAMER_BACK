@@ -72,20 +72,3 @@ class Authentification:
     @staticmethod
     def get_connection():
         raise RuntimeError('Le back ne doit plus ouvrir SQLite directement. Utilise bdd_client.')
-
-    @staticmethod
-    def get_global_leaderboard(limit):
-        rows = get_json('/geogamer/leaderboard')
-        rows = rows if isinstance(rows, list) else []
-        out = []
-        for row in rows[:limit]:
-            out.append({
-                'name': row.get('name'),
-                'level': 1,
-                'points': row.get('points', 0),
-            })
-        return out
-
-    @staticmethod
-    def get_local_leaderboard(country, limit=100):
-        return []

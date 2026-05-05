@@ -5,13 +5,17 @@ import sys
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify
 from flask_cors import CORS
 from routes.auth_routes import auth_bp
+from routes.settings_routes import settings_bp
+from routes.profile_routes import profile_bp
+
 app = Flask(__name__)
 CORS(app)
-
+app.register_blueprint(profile_bp)
 app.register_blueprint(auth_bp)
+app.register_blueprint(settings_bp)
 
 @app.route('/')
 def home():

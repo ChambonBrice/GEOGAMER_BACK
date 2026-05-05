@@ -1,6 +1,4 @@
 from flask import Blueprint, jsonify, request
-from flask import Flask
-from flask_cors import CORS
 import re
 from GEOGAMER_BACK.Flask.auth_utils import token_required
 from GEOGAMER_BACK.Library.Authentification import Authentification
@@ -9,9 +7,6 @@ from GEOGAMER_BACK.Library.token import generate_access_token, generate_refresh_
 from GEOGAMER_BACK.Library.bdd_client import get_json
 
 auth_bp = Blueprint("auth", __name__)
-
-app = Flask(__name__)
-CORS(app)
 
 def json_or_empty():
     return request.get_json(silent=True) or {}
@@ -111,18 +106,18 @@ def geogamer_login():
 
         user = remote_payload.get('user') or remote_payload
 
-        if not user.get('mail'):
+        if not user.get('email'):
             users = get_json('/geogamer/users')
             for u in users:
                 if u.get('name') == name:
-                    user['mail'] = u.get('mail') or u.get('mail')
+                    user['email'] = u.get('email') or u.get('email')
                     break
 
         user_id = user.get('id') or user.get('ID') or user.get('user_id')
         username = user.get('name') or user.get('username') or name
 
         if not user_id:
-            user_id = Authentification.get_user_id(name=username, email=user.get('mail'))
+            user_id = Authentification.get_user_id(name=username, email=user.get('email'))
 
         if not user_id:
             return jsonify({'error': 'Utilisateur trouvé mais ID BDD introuvable'}), 500
@@ -137,7 +132,7 @@ def geogamer_login():
             'user': {
                 'id': user_id,
                 'name': username,
-                'mail': user.get('mail') or data.get('mail')
+                'email': user.get('email') or data.get('email')
             },
         }), 200
 
@@ -166,7 +161,7 @@ def service_login():
     refresh_token = generate_refresh_token(user_id, username)
     return jsonify({'access_token': access_token, 'refresh_token': refresh_token}), 200
 
-@app.route('/logout', methods=['POST'])
+@auth_bp.route('/logout', methods=['POST'])
 @token_required
 def logout():
     auth_header = request.headers.get('Authorization')
