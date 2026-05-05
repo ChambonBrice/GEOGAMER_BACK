@@ -17,7 +17,7 @@ def email_valide(email):
     return re.match(pattern, email) is not None
 
 
-@profile_bp.route("/profile", methods=["GET"])
+@profile_bp.route("/geogamer/profile", methods=["GET"])
 @token_required
 def get_profile():
     try:
@@ -31,7 +31,7 @@ def get_profile():
         return jsonify({"error": str(e)}), 500
 
 
-@profile_bp.route("/profile", methods=["PATCH"])
+@profile_bp.route("/geogamer/profile", methods=["PATCH"])
 @token_required
 def update_profile():
     data = json_or_empty()
