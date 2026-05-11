@@ -10,12 +10,14 @@ from flask_cors import CORS
 from routes.auth_routes import auth_bp
 from routes.settings_routes import settings_bp
 from routes.profile_routes import profile_bp
+from routes.leaderboard_routes import leaderboard_bp
 
 app = Flask(__name__)
 CORS(app)
 app.register_blueprint(profile_bp)
 app.register_blueprint(auth_bp)
 app.register_blueprint(settings_bp)
+app.register_blueprint(leaderboard_bp)
 
 @app.route('/')
 def home():
