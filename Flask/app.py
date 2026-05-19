@@ -11,13 +11,18 @@ from routes.auth_routes import auth_bp
 from routes.settings_routes import settings_bp
 from routes.profile_routes import profile_bp
 from routes.leaderboard_routes import leaderboard_bp
-
+from routes.level_routes import level_bp
+from routes.subscription_routes import subscription_bp
+from routes.campaign_routes import campaign_bp
 app = Flask(__name__)
 CORS(app)
 app.register_blueprint(profile_bp)
 app.register_blueprint(auth_bp)
 app.register_blueprint(settings_bp)
 app.register_blueprint(leaderboard_bp)
+app.register_blueprint(level_bp)
+app.register_blueprint(subscription_bp)
+app.register_blueprint(campaign_bp)
 
 @app.route('/')
 def home():
