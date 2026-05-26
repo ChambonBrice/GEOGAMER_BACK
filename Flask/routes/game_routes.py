@@ -40,7 +40,7 @@ def use_hint(level_id):
         result = post_json(
             f"/geogamer/levels/{level_id}/hint",
             {
-                "userId": request.user_id
+                "Userid": request.user_id
             }
         )
 
@@ -57,7 +57,7 @@ def create_custom_level():
         data = json_or_empty()
 
         payload = {
-            "userId": request.user_id,
+            "Userid": request.user_id,
             "title": data.get("title"),
             "gameName": data.get("gameName"),
             "screenshotUrl": data.get("screenshotUrl"),
@@ -81,7 +81,7 @@ def enter_steam_raffle():
         result = post_json(
             "/geogamer/raffle/steam/enter",
             {
-                "userId": request.user_id
+                "Userid": request.user_id
             }
         )
 

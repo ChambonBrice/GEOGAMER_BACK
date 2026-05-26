@@ -24,7 +24,7 @@ def get_campaigns():
 @token_required
 def get_campaign_levels(campaign_id):
     try:
-        levels = get_json(f"/geogamer/campaigns/{campaign_id}/levels")
+        levels = get_json(f"/geogamer/campaigns/{campaign_id}/levels/{request.user_id}")
         return jsonify(levels), 200
 
     except BDDAPIError as e:

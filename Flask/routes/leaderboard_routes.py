@@ -8,6 +8,7 @@ def json_or_empty():
     return request.get_json(silent=True) or {}
 
 @leaderboard_bp.route('/geogamer/leaderboard', methods=['GET'])
+@token_required
 def get_leaderboard():
     try:
         limit = request.args.get("limit", default=50, type=int)
